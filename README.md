@@ -6,6 +6,14 @@ The dashboard demonstrates workflows developed for climate model evaluation usin
 
 ![Dashboard overview](figures/t2m_dashboard_preview.png)
 
+## Poster
+
+The whole project on one page: what was done, the key results and their limitations.
+
+[![Project poster](posters/poster_preview.png)](posters/poster.pdf)
+
+[Open the poster (PDF)](posters/poster.pdf) · [Poster tab on the website](https://tunahim.github.io/MRana-dashboard/posters/)
+
 ## Live Dashboard
 
 https://tunahim.github.io/MRana-dashboard/

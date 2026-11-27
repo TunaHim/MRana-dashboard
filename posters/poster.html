@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Poster · Resolution, timestep and cost in IFS-FESOM</title>
+<link rel="stylesheet" href="poster.css">
+<style>:root { --a1: #14897c; --a1dark: #0c5f56; --a1light: #9fd8cf; --a2: #eb6834; --tint: #d8f0ec; }
+.o { --c: #eb6834; } .v { --c: #4a3aa7; } .b { --c: #2a78d6; }
+table.t td.n, table.t th.n { text-align: right; }</style>
+</head>
+<body>
+<header>
+  <div>
+    <p class="kind">Climate model evaluation · Destination Earth · HPC performance</p>
+    <h1>Does a Finer Grid or a Shorter Timestep Pay Off in IFS-FESOM?
+      <span>Three coupled experiments compared with ERA5 for 2 m temperature, rain and sea ice, and with each other for computing cost</span></h1>
+    <p class="byline"><b>Himansu Kesari Pradhan</b> · research software portfolio, 2025–2026 · tunahim.github.io/MRana-dashboard</p>
+  </div>
+  <div class="qr"><img src="figures/qr.svg" alt="QR code to the live dashboard"><small>Live dashboard<br>and code</small></div>
+</header>
+
+<div class="message">All three experiments are about <b>1 °C colder than ERA5</b> in the global mean, and neither the finer grid nor the shorter timestep changes that by more than <b>0.03 °C</b>.
+The cost does change: going from a 1200 s to a 900 s timestep slows the model from <b>4.1 to 3.5 simulated years per day</b>, as much as the finer grid does.</div>
+
+<main>
+<div class="col">
+  <section>
+    <h2>Question</h2>
+    <p class="question">In a coupled IFS-FESOM setup, how much do a finer atmosphere grid and a shorter timestep improve near-surface temperature
+      against ERA5, and what does each cost in throughput?</p>
+  </section>
+  <section>
+    <h2>Three experiments</h2>
+    <table class="t">
+      <tr><th>Experiment</th><th>Grid</th><th class="n">Timestep</th><th class="n">Chunks</th></tr>
+      <tr><td>a3be</td><td>TCo319, ~35 km</td><td class="n">1200 s</td><td class="n">74</td></tr>
+      <tr><td>a3df</td><td>TCo319, ~35 km</td><td class="n">900 s</td><td class="n">21</td></tr>
+      <tr><td>a3bo</td><td>TCo399, ~28 km</td><td class="n">900 s</td><td class="n">75</td></tr>
+    </table>
+    <p class="small">Destination Earth Climate DT, historical forcing from 1990, output on HEALPix grids read with xarray, Dask and cfgrib on DKRZ Levante.
+      TCo399 has <b>654,400</b> grid points against <b>421,120</b> for TCo319 (+55%). Reference: ERA5. Performance from the workflow job reports.</p>
+  </section>
+  <section>
+    <h2><small>Product</small>A static dashboard anyone can open</h2>
+    <img class="fig" src="figures/dash.png" alt="Screenshot of the dashboard: global mean series and mean maps" style="width:100%;margin:1.5mm auto">
+    <p class="cap">The live dashboard: global series, mean and bias maps, performance tables. Small derived CSV tables and pre-rendered figures
+      let it run on GitHub Pages without the raw model data.</p>
+  </section>
+</div>
+
+<div class="col">
+  <section>
+    <h2><small>Global mean · 1990–1996</small>One shared cold bias</h2>
+    <img class="fig" src="figures/series3.png" alt="Monthly global mean 2 m temperature for three experiments and ERA5, 1990-1996, with differences">
+    <p class="cap">Top: global monthly mean 2 m temperature. Bottom: differences between experiments (near zero) and from ERA5 (0.5–1.7 °C).</p>
+    <div class="callouts">
+      <div class="co"><b>−1.0 °C</b><strong>vs ERA5</strong><span>13.10 / 13.11 / 13.13 against 14.10 °C</span></div>
+      <div class="co"><b>&lt; 0.03 °C</b><strong>effect of grid or timestep</strong><span>on the 1990–96 global mean</span></div>
+      <div class="co"><b>−0.14 °C</b><strong>TCo399 − TCo319</strong><span>1990–2014 mean, a3bo vs a3be</span></div>
+    </div>
+  </section>
+  <section class="b">
+    <h2><small>Bias maps · 1990–2014</small>Where the cold bias sits</h2>
+    <img class="fig" src="figures/bias_summary.png" alt="2 m temperature bias against ERA5 for TCo319 and TCo399, and their difference" style="width:84%;margin:1.5mm auto">
+    <p class="cap">Bias against ERA5 for TCo319 (top left) and TCo399 (top right), and the difference of the two biases (bottom), °C.</p>
+    <div class="find">The bias is <b>cold over land and the Arctic</b> (often 2–5 °C, more over sea ice) with a <b>warm patch in the Weddell Sea</b>.
+      The finer grid leaves this pattern almost unchanged; it is 1–2 °C colder in the Labrador and Weddell seas.</div>
+  </section>
+</div>
+
+<div class="col">
+  <section class="o">
+    <h2><small>Computing cost</small>What each choice costs</h2>
+    <img class="fig" src="figures/runtime.png" alt="Run time per chunk for the three experiments">
+    <p class="cap">Wall-clock run time per chunk (hours).</p>
+    <table class="t">
+      <tr><th></th><th class="n">a3be 319/1200 s</th><th class="n">a3df 319/900 s</th><th class="n">a3bo 399/900 s</th></tr>
+      <tr><td>Mean run time</td><td class="n">1 h 58</td><td class="n">2 h 18</td><td class="n">2 h 19</td></tr>
+      <tr><td>Simulated years / day</td><td class="n">4.1</td><td class="n">3.5</td><td class="n">3.5</td></tr>
+      <tr><td>Core-hours / sim. year</td><td class="n">26,500</td><td class="n">31,000</td><td class="n">31,300</td></tr>
+    </table>
+    <div class="find">The shorter timestep costs about <b>17% more core-hours</b>. At the same timestep, the grid with 55% more points costs only about
+      <b>1% more</b>, so in this setup the timestep, not the grid, sets the price.</div>
+  </section>
+  <section class="v">
+    <h2><small>Timestep · 1990–1996</small>Does the timestep move the bias?</h2>
+    <img class="fig" src="figures/biasdiff_dt.png" alt="Bias difference maps: 1200 s minus 900 s, and TCo399 minus TCo319 at 900 s">
+    <p class="cap">Change in 2 m temperature bias against the TCo319 900 s run (°C): longer timestep (left) and finer grid (right).</p>
+    <div class="find">Both changes produce regional shifts of <b>±1–2 °C</b>, mostly over sea ice and the Arctic land, which largely cancel in the global mean.</div>
+  </section>
+  <section class="take">
+    <h2>Take-home</h2>
+    <ol>
+      <li>The cold bias is a property of the <b>model setup</b>, not of the grid spacing or timestep tested here.</li>
+      <li>Throughput and bias belong <b>on one page</b>: a cheaper 1200 s timestep gave the same global answer for about 15% fewer core-hours.</li>
+    </ol>
+  </section>
+  <section style="--c:#7a8396">
+    <h2 style="font-size:16pt">Limitations</h2>
+    <p class="small">a3df has only 21 chunks, so timestep results cover 1990–96. The runs start in 1990 without a long spin-up, and model
+      orography was not used to correct 2 m temperature, so part of the bias may be spin-up and elevation. One member each.
+      Rain and sea-ice differences (TCo399 wetter north of the equator, more ice in the Labrador and Weddell seas) are on the dashboard.</p>
+  </section>
+</div>
+</main>
+
+<footer>
+  <span>Simulations: Destination Earth Climate DT, IFS-FESOM (ECMWF, AWI, DKRZ); reference ERA5 (Copernicus C3S) · Tools: xarray, Dask, healpy, cfgrib, cartopy, matplotlib</span>
+  <span>Figures from the scripts and notebooks in the repository</span>
+</footer>
+</body>
+</html>
